@@ -5,8 +5,35 @@ A food-delivery REST API (Swiggy-style) built with **Node.js, Express 5 and Mong
 
 ---
 
+## Live demo
+
+**API base URL:** https://swiggy-backend-clone-b1f6.onrender.com
+
+This is a backend-only project (REST API), so the live URL is the API itself. Opening it shows `{"success":true,"message":"Welcome to Swiggy API"}`.
+
+> Hosted on a free Render instance: if it has been idle, the first request can take 30-60 seconds to wake up.
+
+**Try it in 30 seconds** (no login needed):
+
+- Search with a typo: https://swiggy-backend-clone-b1f6.onrender.com/api/restaurants/search?q=piza
+- Filter: https://swiggy-backend-clone-b1f6.onrender.com/api/restaurants/search?cuisine=indian&veg=true&maxDeliveryTime=40&sortBy=rating
+
+**Demo accounts** (passwords are provided in the project report, not stored in this repository):
+
+| Role | Email |
+|---|---|
+| Customer | `customer@swiggydemo.com` |
+| Delivery partner | `partner@swiggydemo.com` |
+| Restaurant owner | `owner.pizza@swiggydemo.com` (also `owner.biryani@`, `owner.wok@`, `owner.burger@`) |
+| Admin | see project report |
+
+Log in with `POST /api/auth/login` and send the returned token as `Authorization: Bearer <token>`. A full walkthrough of every feature is in [section 10](#10-end-to-end-demo-walkthrough); use the live URL in place of `http://localhost:5000`.
+
+---
+
 ## Table of contents
 
+0. [Live demo](#live-demo)
 1. [Features](#1-features)
 2. [Tech stack](#2-tech-stack)
 3. [Getting started](#3-getting-started)
@@ -77,6 +104,21 @@ ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='use-a-strong-one' npm run seed
 npm run dev                 # nodemon on src/server.js   (npm start does the same)
 ```
 
+### Maintenance scripts
+
+Run these from the project root. They use `MONGO_URL` from `.env`, print the database name first, and never touch admin accounts.
+
+```bash
+# Demo data: 4 labelled demo restaurants with menus, a demo customer and an online delivery partner (safe to re-run)
+DEMO_PASSWORD='choose-a-password' node src/scripts/seedDemo.js
+
+# Remove leftover automated-test data (emails user123@test.com, owner123@test.com, dev123@test.com and their restaurants/orders)
+node src/scripts/cleanupTestData.js             # dry run: shows what would be deleted
+node src/scripts/cleanupTestData.js --confirm   # deletes it
+```
+
+On Windows PowerShell set variables first: `$env:DEMO_PASSWORD='choose-a-password'; node src/scripts/seedDemo.js`.
+
 The API listens on `http://localhost:5000` (override with `PORT`). `GET /` returns a welcome message.
 
 ## 4. Environment variables
@@ -90,6 +132,7 @@ The API listens on `http://localhost:5000` (override with `PORT`). `GET /` retur
 | `DELIVERY_MAX_RADIUS_KM` | no | `10` | Max distance between restaurant and partner for assignment |
 | `ALLOW_ADMIN_SIGNUP` | no | `false` | If `true`, `/api/auth/register` accepts `role: "admin"`. **Local demos only.** |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | seed only | – | Credentials used by `npm run seed` |
+| `DEMO_PASSWORD` | demo seed only | – | Password given to the demo accounts by `seedDemo.js` (min 8 chars) |
 
 ## 5. Project structure
 
