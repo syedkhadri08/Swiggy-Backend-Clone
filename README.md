@@ -1,6 +1,7 @@
 # Swiggy Backend Clone
 
 A food-delivery REST API (Swiggy-style) built with **Node.js, Express 5 and MongoDB (Mongoose 9)**. Customers browse restaurants, fill a cart and place orders; restaurants manage menus and orders; delivery partners receive assignments automatically; admins moderate the platform, configure pricing and review suspicious orders.
+#Live URL:- https://swiggy-backend-clone-b1f6.onrender.com/
 
 ---
 
